@@ -1,0 +1,16 @@
+{
+  "name": "menagerie",
+  "private": true,
+  "type": "module",
+  "description": "Only needed to refresh assets/vendor. The site itself has no build step.",
+  "scripts": {
+    "vendor": "sh scripts/vendor.sh"
+  },
+  "devDependencies": {
+    "@dnd-kit/dom": "0.5.4",
+    "@fontsource-variable/gabarito": "6.0.0",
+    "esbuild": "0.28.2",
+    "motion": "15.0.3",
+    "number-flow": "0.6.2"
+  }
+}

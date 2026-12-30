@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Menagerie</title>
+  <meta name="description" content="Nine pets, four owners and ten years, read straight from menagerie.sql.">
+  <meta name="theme-color" content="#eaf0ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1614" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f6a821'/%3E%3Cg fill='%232b1600'%3E%3Cellipse cx='16' cy='21' rx='6' ry='5'/%3E%3Ccircle cx='8.5' cy='15' r='2.6'/%3E%3Ccircle cx='13.3' cy='10.5' r='2.8'/%3E%3Ccircle cx='18.7' cy='10.5' r='2.8'/%3E%3Ccircle cx='23.5' cy='15' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="menagerie.sql" as="fetch" crossorigin>
+  <link rel="modulepreload" href="assets/vendor/core.js">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1 aria-label="Menagerie"><span aria-hidden="true"><i>M</i><i>e</i><i>n</i><i>a</i><i>g</i><i>e</i><i>r</i><i>i</i><i>e</i></span></h1>
+      <div class="intro">
+        <p class="tally" id="tally" hidden>
+          <span><number-flow id="n-alive"></number-flow> <span id="l-alive">animals</span></span>
+          <span><number-flow id="n-owners"></number-flow> <span id="l-owners">owners</span></span>
+          <span id="t-gone"><number-flow id="n-gone"></number-flow> remembered</span>
+        </p>
+        <p class="hint" id="hint">
+          <span>Slide the date to go back in time.</span>
+          <span id="hint-drag" hidden></span>
+          <button type="button" class="link" id="reset" hidden>Reset order</button>
+        </p>
+      </div>
+    </header>
+
+    <section aria-label="Pets">
+      <ul class="grid" id="grid"></ul>
+      <div class="empty" id="empty" hidden>
+        <p id="empty-text"></p>
+        <button type="button" class="button" id="empty-jump"></button>
+      </div>
+      <p class="problem" id="problem" role="alert" hidden></p>
+      <noscript><p class="problem">This page needs JavaScript to read menagerie.sql.</p></noscript>
+    </section>
+
+    <section class="query" id="query" aria-labelledby="query-title" hidden>
+      <div class="query-head">
+        <h2 id="query-title">This view as SQL</h2>
+        <button type="button" class="button copy" id="copy">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><g class="i-copy"><rect x="7" y="7" width="9.5" height="9.5" rx="2.5"/><path d="M13 4.6A2.1 2.1 0 0 0 11 3.5H5.6A2.1 2.1 0 0 0 3.5 5.6V11a2.1 2.1 0 0 0 1.1 2"/></g><path class="i-check" pathLength="1" d="m4.5 10.5 3.7 3.7 7.3-8"/></svg>
+          <span id="copy-label">Copy</span>
+        </button>
+      </div>
+      <pre tabindex="0" aria-label="SQL query"><code id="sql"></code></pre>
+    </section>
+  </main>
+
+  <div class="dock" id="dock" role="group" aria-label="Filter and date" hidden>
+    <div class="glass" aria-hidden="true"></div>
+    <fieldset class="species" id="species">
+      <legend class="sr">Species</legend>
+      <span class="pill" aria-hidden="true"></span>
+    </fieldset>
+    <div class="time">
+      <label class="when" for="date"><span class="sr">Show the menagerie as of </span><span id="month">December</span> <number-flow id="year"></number-flow></label>
+      <div class="scrub" id="scrub">
+        <div class="rail" aria-hidden="true"><div class="ticks" id="ticks"></div><div class="slide"><span class="knob"></span></div></div>
+        <input type="range" id="date" min="0" max="1" step="1" value="1">
+      </div>
+    </div>
+  </div>
+  <p class="sr" role="status" id="status"></p>
+</body>
+</html>
